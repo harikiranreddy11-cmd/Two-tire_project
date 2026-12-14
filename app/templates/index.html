@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to DevOps Cloud</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #f5f7fa; color: #1f2937; }
+    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 999px; font-size: 0.9rem; margin-top: 6px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input[type="text"], textarea { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+    button { margin-top: 14px; padding: 10px 18px; background: #2563eb; color: #ffffff; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+    .msg-item { border-bottom: 1px solid #e5e7eb; padding: 10px 0; }
+    .msg-item:last-child { border-bottom: none; }
+    .meta { font-size: 0.85rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome to DevOps Cloud</h1>
+    <p>Anyone who reaches this server can post a message stored in MySQL.</p>
+    <div class="badge">Served by host: <strong>{{ server_host }}</strong></div>
+  </div>
+  <div class="card">
+    <h2>Leave a Message</h2>
+    <form action="/submit" method="POST">
+      <label for="sender_name">Your Name (optional)</label>
+      <input id="sender_name" name="sender_name" type="text" placeholder="e.g., Harikiran" maxlength="100" />
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="3" placeholder="Write your message..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Messages</h2>
+    {% if messages %}
+      {% for sender_name, message, created_at in messages %}
+        <div class="msg-item">
+          <div><strong>{{ sender_name }}</strong>: {{ message }}</div>
+          <div class="meta">{{ created_at }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="meta">No messages yet. Be the first to post.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
+
