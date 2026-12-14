@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/harikiranreddy11-cmd/Two-tire_project.git'
+            }
+        }
+        stage('build docker image'){
+            steps{
+                sh 'docker build -t flask-app:latest ./app'
+            }
+            
+        }
+        
+        stage('deploy to docker compose'){
+            steps{
+                sh 'docker compose down || true'
+                sh 'docker compose up -d'
+                sh 'docker compose ps'
+            }
+        }
+    }    
+            
+        }
