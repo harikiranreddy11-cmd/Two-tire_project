@@ -1,0 +1,47 @@
+services:
+  MySQL:
+    image: mysql:latest
+    container_name: flask_mysql_container
+    environment:
+      MYSQL_ROOT_PASSWORD: root-two-tire
+      MYSQL_DATABASE: devops_db
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: two-tire
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks  :
+      - app_network
+    restart: unless-stopped
+  
+  web:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: flask_web_app
+
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_HOST: MySQL
+      DATABASE_USER: appuser
+      DATABASE_PASSWORD: two-tire
+      DATABASE_NAME: devops_db
+    depends_on:
+      MySQL:
+        condition: service_healthy
+    networks:
+      - app_network
+    restart: unless-stopped
+  
+volumes:
+  mysql_data:
+networks:
+  app_network:
+    driver: bridge
+    
+
